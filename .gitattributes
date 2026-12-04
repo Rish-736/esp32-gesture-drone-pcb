@@ -1,0 +1,14 @@
+# KiCad writes LF. Keep it that way in the working tree so Windows checkouts
+# don't produce whole-file diffs on every clone.
+*.kicad_sch  text eol=lf
+*.kicad_pcb  text eol=lf
+*.kicad_pro  text eol=lf
+*.kicad_prl  text eol=lf
+*.kicad_sym  text eol=lf
+*.kicad_mod  text eol=lf
+*.kicad_dru  text eol=lf
+*.net        text eol=lf
+*.svg        text eol=lf
+*.md         text eol=lf
+*.gbr        text eol=lf
+*.drl        text eol=lf

@@ -1,0 +1,23 @@
+# --- KiCad automatic backups (zip archives, churn on every save) ---
+*-backups/
+
+# --- Per-machine view state: layer/object visibility, zoom, panel widths ---
+# Not design data. Committing it means one machine's view settings
+# follow the project around -- this is what hid all the copper on 2026-12-04.
+*.kicad_prl
+
+# --- Lock files while an editor has the project open ---
+*.lck
+~*.lck
+
+# --- Rebuildable caches ---
+fp-info-cache
+
+# --- Editor / OS noise ---
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.bak
+*~
+_autosave-*
+Thumbs.db
+desktop.ini
