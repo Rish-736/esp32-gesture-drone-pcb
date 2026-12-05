@@ -12,3 +12,11 @@
 *.md         text eol=lf
 *.gbr        text eol=lf
 *.drl        text eol=lf
+
+# The protected originals are archived byte-for-byte, no line-ending
+# normalisation, so a clone reproduces them exactly as they have always
+# been on disk (CRLF). Everything else above stays LF.
+"/DRONE 1.kicad_sch"    -text
+/DRONE_backup.kicad_pcb -text
+/DRONE_backup.kicad_pro -text
+/DRONE_backup.kicad_prl -text

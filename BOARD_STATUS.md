@@ -11,12 +11,21 @@ Open **`DRONE_v2.kicad_pro`**. That is the working project.
 |---|---|
 | `DRONE_v2.kicad_pro` / `.kicad_sch` / `.kicad_pcb` | **the live design** |
 | `DRONE 1.kicad_sch`, `DRONE_backup.kicad_*` | **protected originals, never edited** |
-| `BACKUP_2026-12-05/DRONE_v2_caps_0err.*` | current snapshot |
-| `BACKUP_2026-12-04/`, `BACKUP_2026-10-16/` | earlier milestones |
 | `PREVIEW/*.svg` | rendered copper and schematic |
+| `docs/*.png` | 3D renders |
 
-This folder is now a **git repository**. `git log` is the real history; the
-dated `BACKUP_*` folders are kept because they predate it.
+This folder is a **git repository**, pushed to
+<https://github.com/Rish-736/esp32-gesture-drone-pcb>. `git log` is the history.
+
+The dated `BACKUP_2026-*/` folders were removed once git took over that job.
+They are still in history — to get one back:
+
+```
+git checkout 1915624 -- BACKUP_2026-12-05
+```
+
+(Any commit before the removal works; `git log --diff-filter=D --name-only`
+lists what went.)
 
 Two things that are not faults:
 
