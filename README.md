@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <b>90.6 × 90.6 mm · 2 layers · 47 components · 0 DRC errors · KiCad 9</b>
+  <b>90.6 × 90.6 mm · 2 layers · 47 components · 4 M2 mounting holes · 0 DRC errors · KiCad 9</b>
 </p>
 
 ---
@@ -89,6 +89,14 @@ logic uses the regulator.
 | **SW1 / SW2** | EN (reset) and BOOT buttons, needed to flash firmware. |
 | **D1 – D3** | Status LEDs. |
 | **F1** | The fuse. |
+| **MH1 – MH4** | M2 mounting holes for a battery tray or canopy. |
+
+**The four mounting holes are the only symmetric pattern that fits.** They form
+a 56.5 × 28.5 mm rectangle centred on the board. You might expect one hole per
+arm instead, but the ESP32's keep-clear area covers the entire top half of the
+middle, and the arms are already carrying the heavy motor and battery tracks —
+so the left and right lobes were the only places left. Two tracks had to be
+bent around the new holes to make even this work.
 
 **U2 sits in the centre on purpose.** A gyroscope measures rotation, and if you
 mount it out near an arm it also picks up the sideways acceleration of being
@@ -210,7 +218,7 @@ in software.
 
 Five cosmetic DRC warnings remain and are explained in
 [`BOARD_STATUS.md`](BOARD_STATUS.md), along with the things still to do —
-mounting holes, test points, fabrication outputs, and confirming the regulator
+test points, fiducials, fabrication outputs, and confirming the regulator
 pinout against the manufacturer's own drawing before ordering.
 
 ---

@@ -1,6 +1,6 @@
 # GESTURE DRONE — board status
 
-Living document. Last updated **2026-12-05**.
+Living document. Last updated **2026-12-06**.
 Supersedes `ROUTING_STATUS_2026-12-04.md` (kept in git history).
 
 ## Which files to open
@@ -54,10 +54,10 @@ Fix it in Appearance → **Objects**, or close KiCad and delete the `.kicad_prl`
 
 ### Board figures
 
-- Outline 90.6 × 90.6 mm, 2 layers, **47 footprints**, 80 nets
-- 726 tracks (530 F.Cu / 196 B.Cu), 1675 mm total
+- Outline 90.6 × 90.6 mm, 2 layers, **47 components + 4 mounting holes**, 80 nets
+- 733 tracks (537 F.Cu / 196 B.Cu), 1676 mm total
 - 207 vias, of which 111 are GND plane ties
-- Pour: 3383 mm² F.Cu, 4010 mm² B.Cu
+- Pour: 3359 mm² F.Cu, 3987 mm² B.Cu (the holes take a bite out of both)
 - **C16–C19 are on B.Cu** — the only back-side parts. Everything else is top.
 
 ### Design rules (JLCPCB 2-layer, with margin)
@@ -70,6 +70,62 @@ Fix it in Appearance → **Objects**, or close KiCad and delete the `.kicad_prl`
 | Min annular ring | 0.15 mm | 0.13 mm |
 
 Net classes: `VBAT` 1.5 mm, `MOTOR` 1.0 mm, `GND` / `P3V3` 0.5 mm, `Default` 0.2 mm.
+
+## What changed on 2026-12-06
+
+### Mounting holes (MH1-MH4)
+
+Four **M2 holes, 2.2 mm non-plated**, `MountingHole:MountingHole_2.2mm_M2`,
+in a 56.5 × 28.5 mm rectangle centred exactly on the board centre
+(142.02, 80.38):
+
+| Ref | Position | Hole wall to copper | Hole wall to board edge | Nearest component |
+|---|---|---|---|---|
+| MH1 | (113.77, 66.13) | 0.276 mm | 2.014 mm | J1, 2.77 mm |
+| MH2 | (170.27, 66.13) | 0.380 mm | 2.014 mm | D2, 3.18 mm |
+| MH3 | (113.77, 94.63) | 0.370 mm | 2.014 mm | J2, 6.46 mm |
+| MH4 | (170.27, 94.63) | 0.468 mm | 2.014 mm | C7, 6.39 mm |
+
+The hole-clearance rule is **0.25 mm**, so every hole passes with margin, and
+each one keeps ~2 mm of FR4 between its wall and the board edge.
+
+**Why that rectangle and not a square on the arm diagonals.** The obvious
+X-frame pattern -- one hole per arm, on the 45° centreline -- is impossible.
+U1's courtyard is a T: the module body plus the antenna keepout
+(118, 35.4)-(166, 56.3), and together they cover the whole top half of the
+central body. Every arm diagonal is also carrying the thick motor and VBAT
+tracks. A sweep of all 4-fold-symmetric positions at 0.05 mm resolution found
+exactly one family that clears every component courtyard *and* leaves a
+sensible FR4 wall at the board edge: the left and right lobes, at
+a = 28.25 mm, b = 14.25 mm from centre. Everything else either sat in the
+antenna keepout, hung off the edge, or cleared a courtyard by under 0.05 mm.
+
+**What had to move.** Two tracks ran through the chosen spots. Both were long
+straight verticals with open space toward the nearest board edge, so each was
+replaced by a 45° jog with **both endpoints unchanged** -- no connectivity
+was touched, and the unconnected count stayed at 0.
+
+| Net | Width | Was | Now |
+|---|---|---|---|
+| `+3.3V` | 0.50 mm | straight at x = 171.473 | bows to x = 172.000 for y 63.0-69.5, past MH2 |
+| `/MOT3_A` | 0.20 mm | straight at x = 112.669 | bows to x = 112.200 for y 93.1-99.0, past MH3 |
+
+MH1-MH4 were also added to **DRONE_v2.kicad_sch** as `Mechanical:MountingHole`
+symbols. Without them the board carries four footprints the schematic has
+never heard of, and DRC reports four *Extra footprint* parity issues. With
+them, parity is back to the pre-existing 10.
+
+**Hardware note.** Copper comes within 0.28 mm of MH1's wall under where a
+screw head would sit, covered only by solder mask. Use **nylon** screws and
+standoffs, or add a shoulder washer if you use metal.
+
+### Removed
+
+`DRONE_PROJECT_HANDOVER.md` was deleted. It was the October note and three of
+its claims had gone stale -- it still described U3 as an AMS1117-3.3, said
+FreeRouting 2.2.4 needs Java 21 (it needs Java 25), and pointed at a
+`DRONE.kicad_pro` that does not exist. This file and `README.md` cover what it
+was for. It is still in git history (`git show b38cc34:DRONE_PROJECT_HANDOVER.md`).
 
 ## What changed on 2026-12-05
 
@@ -162,9 +218,10 @@ with `--schematic-parity`.
 
 ## Still NOT done
 
-1. **Mounting holes** — there are none. Zero `MountingHole` footprints on the
-   board. A drone frame needs them.
-2. **Fabrication outputs** — Gerbers, drill, BOM, CPL for JLCPCB.
+1. **Fabrication outputs** — Gerbers, drill, BOM, CPL for JLCPCB.
+2. **Test points and fiducials** — still none. Test points on VBAT, 3V3, SDA,
+   SCL and the four motor pairs would make the board bring-up-able; fiducials
+   matter if you have it assembled rather than hand-soldering.
 3. **Confirm the MCP1826S pinout** against Microchip's own package drawing in
    `DeviceDoc/22057B.pdf`. The current pinout (1 VI, 2 GND/tab, 3 VO) came
    from KiCad's symbol, not the manufacturer drawing. It is a JLCPCB
