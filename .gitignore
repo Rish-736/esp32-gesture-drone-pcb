@@ -21,3 +21,5 @@ fp-info-cache
 _autosave-*
 Thumbs.db
 desktop.ini
+__pycache__/
+*.pyc

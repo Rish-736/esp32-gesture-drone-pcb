@@ -119,6 +119,26 @@ them, parity is back to the pre-existing 10.
 screw head would sit, covered only by solder mask. Use **nylon** screws and
 standoffs, or add a shoulder washer if you use metal.
 
+### Flight simulator
+
+`sim/` holds a 6-DOF simulator parameterised by this board: FR4 outline
+integrated as a polygon for its second moments, copper from the filled zone
+areas, components as point masses at their placed positions, motors at the arm
+tips. `sim/README.md` has the experiments.
+
+Two results that bear on the hardware:
+
+- **The arms are not equal.** U1 at 3.1 g sits 14 mm off centre, which puts the
+  CoG 1.25 mm off the board centre (2.08 mm on the bare board) and leaves the
+  four arms at 53.85 / 54.52 / 55.50 / 56.16 mm — a 4.2% spread. Firmware that
+  assumes a square frame produces 20 rad/s² of unwanted pitch acceleration and
+  drifts 898 mm in four seconds. **The mixer must use the real geometry**, and
+  those four numbers are what it needs.
+- **Gyro calibration dominates everything.** An uncalibrated 1.5 deg/s bias
+  walks the attitude estimate 9 deg off in eight seconds. Calibrated to
+  0.2 deg/s it is 1.6 deg. Nothing in the controller matters as much. This is
+  also the argument for wiring U2's INT pin — see item 3 below.
+
 ### Fabrication package
 
 `fab/` now holds everything needed to order the board: Gerbers and both drill

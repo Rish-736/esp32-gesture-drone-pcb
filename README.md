@@ -203,6 +203,39 @@ right call on a respin would be four layers.
 
 ---
 
+## Does it fly?
+
+There is a 6-DOF flight simulator in [`sim/`](sim/) whose airframe numbers are
+read straight out of the KiCad file — mass, centre of gravity and inertia,
+with the FR4 outline integrated as a real polygon rather than guessed at.
+
+<p align="center">
+  <img src="sim/plots/1_airframe.png" alt="Mass properties extracted from the board" width="820">
+</p>
+
+It turned up something the layout alone does not show. **U1 is 3.1 g, 14% of
+the dry mass, and it sits 14 mm off centre** — it has to, because the module
+and its antenna keepout need one end of the board. That drags the centre of
+gravity with it, and once the CoG moves the four arms are no longer the same
+length: 53.85, 54.52, 55.50 and 56.16 mm, a spread of 4.2%.
+
+A flight controller that assumes a square frame — which is what almost all of
+them assume — gets the torque wrong by 20 rad/s² every control cycle. Told to
+hold level for four seconds, it ends up **898 mm** away. Told the real
+geometry, it does not move.
+
+<p align="center">
+  <img src="sim/plots/2_mixer.png" alt="Naive versus geometry-aware mixer" width="900">
+</p>
+
+The simulator also models the MPU-6050 from its datasheet noise figures, and
+says the single most valuable thing the firmware will do is a power-on gyro
+calibration — worth more than any amount of controller tuning.
+[`sim/README.md`](sim/README.md) has all five experiments, the numbers, and an
+honest list of what the model leaves out.
+
+---
+
 ## Current state
 
 | Check | Result |
@@ -235,6 +268,7 @@ DRONE_v2.kicad_pro      <- open this one
 DRONE_v2.kicad_sch         the schematic: what connects to what
 DRONE_v2.kicad_pcb         the layout: where everything physically sits
 BOARD_STATUS.md            detailed engineering status and open items
+sim/                       flight simulator built from the board's own numbers
 fab/                       everything needed to order the board
 docs/                      3D renders
 PREVIEW/                   copper and schematic exports (SVG)
