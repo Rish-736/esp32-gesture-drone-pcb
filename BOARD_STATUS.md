@@ -50,7 +50,7 @@ Fix it in Appearance → **Objects**, or close KiCad and delete the `.kicad_prl`
 | Schematic ↔ PCB nets | **234/234 pads agree** |
 | Component values | **0 mismatches** |
 | DRC warnings | 5 (cosmetic, below) |
-| Schematic parity | 10 (all pre-existing, below) |
+| Schematic parity | 6 (all pre-existing, below) |
 
 ### Board figures
 
@@ -118,6 +118,32 @@ them, parity is back to the pre-existing 10.
 **Hardware note.** Copper comes within 0.28 mm of MH1's wall under where a
 screw head would sit, covered only by solder mask. Use **nylon** screws and
 standoffs, or add a shoulder washer if you use metal.
+
+### Fabrication package
+
+`fab/` now holds everything needed to order the board: Gerbers and both drill
+files zipped for upload, a JLCPCB-format placement file, a BOM, and
+`fab/README.md` with the order settings and the pre-flight results.
+
+Every JLCPCB 2-layer process limit passes. Two sit exactly on the line — via
+drill and PTH drill are both 0.300 mm against a 0.300 mm minimum — and one is
+a deliberate deviation: component silkscreen is drawn at 0.12 mm where JLCPCB
+specifies 0.15 mm. That 0.12 mm is the KiCad standard library's own default, so
+"fixing" it would mean editing the graphics of all 43 footprints and trading one
+cosmetic note for 43 `lib_footprint_mismatch` warnings. Left as-is, documented.
+
+**The package is complete but the board is not ready to order.** F1 at 3 A
+assumes 716/720-class motors; with 8520s it will nuisance-trip and needs a 2920
+footprint. That is a board change, so it has to be settled first.
+
+### J3–J6 excluded from the BOM
+
+The long-standing parity mismatch on the four motor pads is resolved. The board
+had them excluded from the BOM, the symbols did not. The footprints are
+`Connector_Wire:SolderWire-...` — bare pads with no purchasable part — so the
+board was right and the symbols were changed to match. Schematic parity drops
+from 10 issues to 6, and the generated BOM no longer implies there is a motor
+connector to buy.
 
 ### Removed
 
@@ -206,29 +232,27 @@ Verified byte-identical in the baseline commit, so none of these were
 introduced by recent work. They only became visible because DRC is now run
 with `--schematic-parity`.
 
-1. **4 × J3–J6 'Exclude from bill of materials' differ.** The footprint is
-   `Connector_Wire:SolderWire-...` — bare solder pads for motor leads, with
-   no purchasable part — so the board excluding them from the BOM is
-   arguably right and the symbol is what disagrees. **Decide before you
-   generate the BOM**, because as it stands the motor connections will not
-   appear in it.
-2. **6 × U1 pad net names** for the ESP32's internal flash pins
+1. **6 × U1 pad net names** for the ESP32's internal flash pins
    (SD0–SD3, CLK, CMD). Pure escaping difference: `U1-SHD/SD2` on the board
    vs `U1-SHD{slash}SD2` from the schematic. Unconnected nets, no effect.
 
+The J3–J6 BOM mismatch that used to sit here was **resolved on 2026-12-06**
+— see below.
+
 ## Still NOT done
 
-1. **Fabrication outputs** — Gerbers, drill, BOM, CPL for JLCPCB.
-2. **Test points and fiducials** — still none. Test points on VBAT, 3V3, SDA,
+1. **Test points and fiducials** — still none. Test points on VBAT, 3V3, SDA,
    SCL and the four motor pairs would make the board bring-up-able; fiducials
    matter if you have it assembled rather than hand-soldering.
-3. **Confirm the MCP1826S pinout** against Microchip's own package drawing in
+2. **Confirm the MCP1826S pinout** against Microchip's own package drawing in
    `DeviceDoc/22057B.pdf`. The current pinout (1 VI, 2 GND/tab, 3 VO) came
    from KiCad's symbol, not the manufacturer drawing. It is a JLCPCB
    *extended* part.
-4. **U2 INT (pin 12) is unconnected.** You can poll the IMU over I²C, but
+3. **U2 INT (pin 12) is unconnected.** You can poll the IMU over I²C, but
    wiring INT to a spare ESP32 GPIO gives proper sample timing. Worth doing
    for a gesture controller.
+4. **Order the board.** The fabrication package is ready in `fab/`, but F1's
+   rating depends on the motor choice — settle that first (see below).
 5. Motor-connector symmetry, firmware, wristband.
 
 ## Known limitation, by design

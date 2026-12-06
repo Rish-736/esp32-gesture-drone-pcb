@@ -216,6 +216,11 @@ right call on a respin would be four layers.
 **This board has not been manufactured yet.** Everything above is verification
 in software.
 
+The fabrication package is ready though — [`fab/`](fab/) has Gerbers, drill
+files, a BOM and a placement file, plus a pre-flight check against JLCPCB's
+2-layer process. One thing still has to be settled before ordering: F1 is sized
+at 3 A, which assumes 716/720-class motors. See [`fab/README.md`](fab/README.md).
+
 Five cosmetic DRC warnings remain and are explained in
 [`BOARD_STATUS.md`](BOARD_STATUS.md), along with the things still to do —
 test points, fiducials, fabrication outputs, and confirming the regulator
@@ -230,6 +235,7 @@ DRONE_v2.kicad_pro      <- open this one
 DRONE_v2.kicad_sch         the schematic: what connects to what
 DRONE_v2.kicad_pcb         the layout: where everything physically sits
 BOARD_STATUS.md            detailed engineering status and open items
+fab/                       everything needed to order the board
 docs/                      3D renders
 PREVIEW/                   copper and schematic exports (SVG)
 DRONE 1.kicad_sch       \  the untouched originals, kept read-only
