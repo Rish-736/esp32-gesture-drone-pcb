@@ -2,6 +2,14 @@
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
+	(title_block
+		(title "ESP32 Gesture-Controlled Drone")
+		(date "2026-12-17")
+		(rev "v2")
+		(company "Rishit Sinha")
+		(comment 1 "2-layer PCB that doubles as the X-frame airframe")
+		(comment 2 "90.6 x 90.6 mm . 0.15 mm rules . JLCPCB 2-layer")
+	)
 	(general
 		(thickness 1.6)
 		(legacy_teardrops no)
