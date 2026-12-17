@@ -237,11 +237,16 @@ DRONE_v2.kicad_pcb         the layout: where everything physically sits
 BOARD_STATUS.md            detailed engineering status and open items
 sim/                       flight simulator built from the board's own numbers
 fab/                       everything needed to order the board
+images/                    KiCad screenshots: schematic, layout, 3D viewer
 docs/                      3D renders
 PREVIEW/                   copper and schematic exports (SVG)
 DRONE 1.kicad_sch       \  the untouched originals, kept read-only
 DRONE_backup.kicad_*    /
 ```
+
+If you just want to look at the design without installing anything,
+[`images/`](images) has full-size screenshots of the schematic, the layout and
+the 3D viewer, straight out of KiCad.
 
 ### Opening it
 
